@@ -1,6 +1,6 @@
 {
   "manifest_schema_version": 3,
-  "sdk_version": "5.13.0",
+  "sdk_version": "6.21.0",
   "app_id": "activecampaign-connector",
   "version": "0.1.0",
   "name": "ActiveCampaign",
@@ -799,32 +799,12 @@
   "signals": [],
   "schedules": [],
   "required_scopes": [],
-  "icon_size_bytes": 677,
+  "icon_size_bytes": 1322,
   "lifecycle": {
     "health_check": {
       "interval_sec": 60
     }
   },
-  "panels": [
-    {
-      "panel_id": "activecampaign_sidebar",
-      "slot": "left",
-      "title": "",
-      "tree": {},
-      "icon": "",
-      "refresh": "manual",
-      "center_overlay": false
-    },
-    {
-      "panel_id": "activecampaign_settings",
-      "slot": "center",
-      "title": "",
-      "tree": {},
-      "icon": "",
-      "refresh": "manual",
-      "center_overlay": false
-    }
-  ],
   "secrets": [
     {
       "name": "activecampaign_connections",
@@ -834,5 +814,54 @@
       "max_bytes": 16384,
       "scope": "user"
     }
-  ]
+  ],
+  "panels": [
+    {
+      "panel_id": "activecampaign_sidebar",
+      "slot": "left",
+      "title": "",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": false,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
+    },
+    {
+      "panel_id": "activecampaign_settings",
+      "slot": "center",
+      "title": "",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": false,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
+    }
+  ],
+  "pricing": {
+    "model": "per_action",
+    "currency": "credits",
+    "monthly_price": 0,
+    "free_tools": [
+      "connect_activecampaign",
+      "disconnect_activecampaign",
+      "list_connections"
+    ],
+    "tool_prices": {
+      "connect_activecampaign": 0,
+      "disconnect_activecampaign": 0,
+      "list_connections": 0,
+      "list_contacts": 8,
+      "create_contact": 16,
+      "list_mailing_lists": 8,
+      "create_mailing_list": 16,
+      "list_campaigns": 8,
+      "list_automations": 8,
+      "list_deals": 8,
+      "create_deal": 16,
+      "audit_activecampaign_account": 20
+    },
+    "notes": "Standard platform scale {0, 8, 16, 20, 40}. 0 = access setup and harmless discovery. 8 = read/list/search. 16 = standard single mutation/CRUD. 20 = bulk or heavy audit operation."
+  }
 }
